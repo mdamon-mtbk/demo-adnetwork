@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto Ads Config</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        font-size: 14px;
+        background-color: #f5f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding: 40px 20px;
+        color: #1a1a1a;
+      }
+
+      .container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 600px;
+        padding: 32px;
+      }
+
+      .header {
+        margin-bottom: 24px;
+      }
+
+      .title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 6px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        color: #6b7280;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+      }
+
+      .form-textarea {
+        width: 100%;
+        min-height: 140px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        outline: none;
+        resize: vertical;
+        transition: all 0.2s ease;
+      }
+
+      .form-textarea:focus {
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+
+      .save-button {
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        color: white;
+        background-color: #3b82f6;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      .save-button:hover {
+        background-color: #2563eb;
+      }
+
+      .save-button:active {
+        background-color: #1d4ed8;
+      }
+
+      .success-message {
+        display: none;
+        padding: 10px 14px;
+        background-color: #dbeafe;
+        color: #1e40af;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .success-message.show {
+        display: block;
+        animation: slideDown 0.3s ease;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .footer-link {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #e5e7eb;
+        font-size: 14px;
+      }
+
+      .footer-link a {
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .footer-link a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1 class="title">Auto Ads Config</h1>
+        <p class="subtitle">
+          Paste your Auto Ads script tag below to test it on the blog demo page.
+        </p>
+      </div>
+
+      <div id="successMessage" class="success-message">
+        Script tag saved successfully.
+      </div>
+
+      <form id="configForm">
+        <div class="form-group">
+          <label for="scriptTag" class="form-label">Auto Ads Script Tag</label>
+          <textarea
+            id="scriptTag"
+            class="form-textarea"
+            placeholder='<script async src="https://cdn.mtanwdev.xyz/assets/auto-ads.min.js?pub=pub-4&wid=213" crossorigin="anonymous"></script>'
+          ></textarea>
+        </div>
+
+        <button type="submit" class="save-button">Save</button>
+      </form>
+
+      <div class="footer-link">
+        <a href="blog.html">Go to Blog Demo &rarr;</a>
+      </div>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "auto_ads_script_tag";
+      const form = document.getElementById("configForm");
+      const textarea = document.getElementById("scriptTag");
+      const successMessage = document.getElementById("successMessage");
+
+      // Pre-fill from localStorage
+      const existing = localStorage.getItem(STORAGE_KEY);
+      if (existing) {
+        textarea.value = existing;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const value = textarea.value.trim();
+        localStorage.setItem(STORAGE_KEY, value);
+
+        successMessage.classList.add("show");
+        setTimeout(function () {
+          successMessage.classList.remove("show");
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>

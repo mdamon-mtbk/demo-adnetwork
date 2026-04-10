@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Understanding Ad Networks - Demo Blog</title>
+    <script>
+      // Inject the Auto Ads script from localStorage as early as possible.
+      (function () {
+        try {
+          const raw = localStorage.getItem("auto_ads_script_tag");
+          if (!raw) {
+            console.warn("[AutoAds] No script tag configured in localStorage.");
+            return;
+          }
+
+          // Parse the raw <script ...></script> string to extract attributes.
+          const tmp = document.createElement("div");
+          tmp.innerHTML = raw.trim();
+          const source = tmp.querySelector("script");
+
+          if (!source || !source.src) {
+            console.warn(
+              "[AutoAds] Could not parse script tag from localStorage value:",
+              raw
+            );
+            return;
+          }
+
+          const s = document.createElement("script");
+          s.src = source.src;
+          if (source.async || source.hasAttribute("async")) s.async = true;
+          if (source.defer || source.hasAttribute("defer")) s.defer = true;
+          if (source.hasAttribute("crossorigin")) {
+            s.crossOrigin = source.getAttribute("crossorigin") || "anonymous";
+          }
+          // Copy any data-* attributes just in case.
+          for (const attr of source.attributes) {
+            if (attr.name.startsWith("data-")) {
+              s.setAttribute(attr.name, attr.value);
+            }
+          }
+
+          document.head.appendChild(s);
+          console.log("[AutoAds] Injected script:", s.src);
+        } catch (err) {
+          console.error("[AutoAds] Failed to inject script:", err);
+        }
+      })();
+    </script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        font-size: 14px;
+        background-color: #ffffff;
+        color: #1f2937;
+        line-height: 1.7;
+      }
+
+      .site-header {
+        border-bottom: 1px solid #e5e7eb;
+        background: #ffffff;
+      }
+
+      .site-header-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .site-brand {
+        font-size: 16px;
+        font-weight: 700;
+        color: #111827;
+        text-decoration: none;
+      }
+
+      .site-nav a {
+        font-size: 14px;
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .site-nav a:hover {
+        text-decoration: underline;
+      }
+
+      .warning-banner {
+        display: none;
+        max-width: 800px;
+        margin: 16px auto 0;
+        padding: 12px 16px;
+        background-color: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+
+      .warning-banner.show {
+        display: block;
+      }
+
+      .warning-banner a {
+        color: #92400e;
+        font-weight: 600;
+      }
+
+      article {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+
+      .post-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+
+      .post-meta {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .post-meta .author {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .post-content p {
+        font-size: 14px;
+        color: #374151;
+        margin-bottom: 18px;
+      }
+
+      .post-content h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+        margin: 28px 0 12px;
+      }
+
+      .site-footer {
+        border-top: 1px solid #e5e7eb;
+        padding: 20px 24px;
+        text-align: center;
+        font-size: 13px;
+        color: #9ca3af;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="blog.html" class="site-brand">Demo Blog</a>
+        <nav class="site-nav">
+          <a href="config.html">Config</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="warningBanner" class="warning-banner">
+      No Auto Ads script configured.
+      <a href="config.html">Go to config page</a> to set one up.
+    </div>
+
+    <article>
+      <h1 class="post-title">Understanding Ad Networks: How Digital Advertising Really Works</h1>
+      <div class="post-meta">
+        By <span class="author">Jane Doe</span> &middot; Published April 5, 2026
+        &middot; 6 min read
+      </div>
+
+      <div class="post-content">
+        <p>
+          Digital advertising has become the backbone of the modern web. Every
+          time you visit a website, read an article, or watch a video online,
+          there is a good chance that an ad network is working behind the
+          scenes to decide which ads you see. But how exactly do these networks
+          operate, and why do they matter so much to both publishers and
+          advertisers?
+        </p>
+
+        <p>
+          At its core, an ad network is a service that connects advertisers who
+          want to promote their products with publishers who have audiences to
+          reach. Instead of advertisers having to negotiate directly with every
+          single website, the ad network aggregates inventory across many
+          publishers and distributes campaigns intelligently based on targeting
+          rules, budgets, and real-time bidding signals.
+        </p>
+
+        <h2>The Role of Auto Ads</h2>
+
+        <p>
+          One of the most powerful features offered by modern ad networks is
+          Auto Ads. Rather than requiring publishers to manually place ad slots
+          throughout their pages, Auto Ads uses a single script tag that
+          analyzes the page layout and automatically inserts ads in the most
+          effective positions. This dramatically reduces the integration effort
+          for publishers while often improving overall revenue performance.
+        </p>
+
+        <p>
+          Behind the scenes, Auto Ads scripts typically measure things like
+          viewport size, content density, reading patterns, and scroll behavior.
+          They then use this information to decide where an ad will generate the
+          highest engagement without hurting the user experience. The best
+          implementations balance monetization with readability.
+        </p>
+
+        <h2>Why Publishers Choose Ad Networks</h2>
+
+        <p>
+          For publishers, joining an ad network offers access to a much larger
+          pool of advertisers than they could ever reach on their own. It also
+          provides reporting dashboards, fraud protection, payment
+          consolidation, and technical infrastructure that would otherwise be
+          expensive to build in-house. Small and medium publishers especially
+          benefit from this shared ecosystem.
+        </p>
+
+        <p>
+          As the industry continues to evolve with privacy-first tracking,
+          contextual targeting, and AI-driven optimization, ad networks remain
+          the critical connective tissue of the open web. Whether you are a
+          developer testing a new integration or a publisher exploring
+          monetization strategies, understanding how these systems work is an
+          essential skill in today's landscape.
+        </p>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      &copy; 2026 Demo Blog. For testing purposes only.
+    </footer>
+
+    <script>
+      // Show the warning banner if no script tag is saved.
+      if (!localStorage.getItem("auto_ads_script_tag")) {
+        document.getElementById("warningBanner").classList.add("show");
+      }
+    </script>
+  </body>
+</html>
