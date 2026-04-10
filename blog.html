@@ -14,7 +14,7 @@
             return;
           }
 
-          // Parse the raw <script ...></script> string to extract attributes.
+          // Parse the raw script tag string to extract attributes.
           const tmp = document.createElement("div");
           tmp.innerHTML = raw.trim();
           const source = tmp.querySelector("script");
